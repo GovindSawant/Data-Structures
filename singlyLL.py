@@ -37,7 +37,28 @@ class singlyLL:
         t1.next = temp
         return
       t1 = t1.next
-      
+
+  def deleteLL(self, value):
+
+    if self.head == None :
+      print("List is empty")
+      return
+    
+    if (self.head.data == value):
+      self.head = self.head.next
+      return
+
+    t1 = self.head
+    prev = t1
+
+    while(t1 != None):
+      if( t1.data == value):
+        prev.next = t1.next
+        return
+      else:
+        prev = t1
+        t1 = t1.next
+
   def printSinglyLL(self):
     temp = self.head
     
@@ -58,4 +79,8 @@ l1.insertAtEnd(40)
 l1.insertAtEnd(50)
 l1.insertAtStart(5)
 l1.insertAtMid(795, 40)
+l1.printSinglyLL()
+print("---------------")
+l1.deleteLL(795)
+l1.deleteLL(5)
 l1.printSinglyLL()
